@@ -1,6 +1,6 @@
 #!/bin/sh
-# Reject any co-author trailer naming Claude or Anthropic.
-if grep -qiE "^co-authored-by:.*(claude|anthropic)" "$1"; then
-  echo "Blocked: remove the Co-authored-by trailer naming Claude/Anthropic." >&2
+# This project has one author. Reject any co-author line.
+if grep -qi "^co-authored-by:" "$1"; then
+  echo "Blocked: remove the Co-authored-by line." >&2
   exit 1
 fi
